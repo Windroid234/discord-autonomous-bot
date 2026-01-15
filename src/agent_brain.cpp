@@ -7,7 +7,7 @@ GroqClient::GroqClient(const std::string &api_key) : api_key(api_key) {}
 Decision GroqClient::decide_action(const std::string &observation,
                                    const std::string &bot_username) {
 
-  // STRICT SYSTEM PROMPT
+  // STRICT SYSTEM PROMPT(WILL BE CHANGED)
   std::string system_prompt =
       "You are user '" + bot_username +
       "'. You are a friendly, chill person hanging out in a chat room. "
@@ -23,7 +23,7 @@ Decision GroqClient::decide_action(const std::string &observation,
       "1. If the last message is from YOU ('" +
       bot_username +
       "'), IGNORE it (do not double-post)."
-      "2. If the last message is from someone else, you should usually reply."
+      "2. If the last message is from someone else, you should usually reply"
       "3. If the conversation is clearly dead, you can ignore."
       ""
       "Output specific JSON format: {\"action\": \"post\", \"content\": "
@@ -48,7 +48,6 @@ Decision GroqClient::decide_action(const std::string &observation,
     return {"ignore", ""};
   }
 
-  // DEBUG: Print raw response
   std::cout << "[GroqClient] DEBUG Raw Response: " << r.text << std::endl;
 
   try {

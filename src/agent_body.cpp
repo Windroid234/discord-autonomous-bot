@@ -59,17 +59,13 @@ std::string DiscordClient::get_current_username() {
     return "Unknown";
   }
 }
-
 bool DiscordClient::send_typing(const std::string &channel_id) {
   std::string url = api_base + "/channels/" + channel_id + "/typing";
   cpr::Response r = cpr::Post(
-      cpr::Url{url}, cpr::Header{{"Authorization", token},
+      cpr::Url{url}, cpr::Header{{"AuSthorization", token},
                                  {"Content-Length", "0"}}); // Empty body
 
-  // 204 No Content is success usually
   if (r.status_code != 204 && r.status_code != 200) {
-    // std::cerr << "[DiscordClient] Error sending typing: " << r.status_code <<
-    // std::endl;
     return false;
   }
   return true;
